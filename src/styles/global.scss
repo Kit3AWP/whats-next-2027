@@ -1,0 +1,70 @@
+:root,
+[data-scene='paper'] {
+  --bg: #f6f2ea;
+  --ink: #1e1d1b;
+  --ink-muted: #5c574f;
+  --line: rgba(30, 29, 27, 0.2);
+  --accent: #b4533c;
+  --accent-soft: rgba(180, 83, 60, 0.12);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Lora', Georgia, serif;
+  --font-note: 'Caveat', cursive;
+}
+
+[data-scene='dark'] {
+  --bg: #171513;
+  --ink: #ede8df;
+  --ink-muted: #a69f93;
+  --line: rgba(237, 232, 223, 0.22);
+  --accent: #d9a05b;
+  --accent-soft: rgba(217, 160, 91, 0.14);
+}
+
+[data-scene='dawn'] {
+  --bg: #f1f3ee;
+  --ink: #1c221d;
+  --ink-muted: #525d54;
+  --line: rgba(28, 34, 29, 0.2);
+  --accent: #3f6a52;
+  --accent-soft: rgba(63, 106, 82, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  transition:
+    background-color 0.8s ease,
+    color 0.8s ease;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  background-color: transparent;
+}
+
+button,
+a {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
