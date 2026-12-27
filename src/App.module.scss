@@ -20,7 +20,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 96px;
+  gap: 130px;
   padding: 24px 0 40px;
 }
 
@@ -63,12 +63,12 @@
     gap: 4px;
     max-width: 220px;
     font-family: var(--font-note);
-    font-size: 12px;
+    font-size: 16px;
     color: var(--ink-muted);
 
     small {
-      font-size: 11px;
-      opacity: 0.7;
+      font-size: 14px;
+      opacity: 0.8;
     }
   }
 }

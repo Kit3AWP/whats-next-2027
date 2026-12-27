@@ -1,5 +1,5 @@
 :root,
-[data-scene='paper'] {
+html[data-scene="paper"] {
   --bg: #f6f2ea;
   --ink: #1e1d1b;
   --ink-muted: #5c574f;
@@ -12,7 +12,7 @@
   --font-note: 'Caveat', cursive;
 }
 
-[data-scene='dark'] {
+html[data-scene='dark'] {
   --bg: #171513;
   --ink: #ede8df;
   --ink-muted: #a69f93;
@@ -21,7 +21,7 @@
   --accent-soft: rgba(217, 160, 91, 0.14);
 }
 
-[data-scene='dawn'] {
+html[data-scene='dawn'] {
   --bg: #f1f3ee;
   --ink: #1c221d;
   --ink-muted: #525d54;

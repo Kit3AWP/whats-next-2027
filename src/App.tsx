@@ -46,7 +46,7 @@ export const App = () => {
           <footer className={styles.footer}>
             <span>WHAT’S NEXT? · 2027</span>
             <span aria-hidden="true">·</span>
-            <a href="https://github.com/" target="_blank" rel="noreferrer">
+            <a href="https://maksym-portfolio-three.vercel.app" target="_blank" rel="noreferrer">
               Portfolio
             </a>
           </footer>

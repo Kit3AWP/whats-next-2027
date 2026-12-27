@@ -1,10 +1,10 @@
-import { useEffect, useRef, useState } from 'react';
-import type { TimelineSectionData } from '../../types/timeline';
-import styles from './TimelineSection.module.scss';
+import { useEffect, useRef, useState } from "react";
+import type { TimelineSectionData } from "../../types/timeline";
+import styles from "./TimelineSection.module.scss";
 
 interface TimelineSectionProps {
   section: TimelineSectionData;
-  rail: 'left' | 'right';
+  rail: "left" | "right";
 }
 
 export function TimelineSection({ section, rail }: TimelineSectionProps) {
@@ -17,7 +17,7 @@ export function TimelineSection({ section, rail }: TimelineSectionProps) {
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute('data-item-id');
+          const id = entry.target.getAttribute("data-item-id");
           if (!id) return;
           setVisibleIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
           observer.unobserve(entry.target);
@@ -35,7 +35,7 @@ export function TimelineSection({ section, rail }: TimelineSectionProps) {
 
   return (
     <section
-      className={`${styles.section} ${section.dashed ? styles.dashed : ''}`}
+      className={`${styles.section} ${section.dashed ? styles.dashed : ""}`}
       data-scene={section.scene}
       data-rail={rail}
     >
@@ -56,8 +56,8 @@ export function TimelineSection({ section, rail }: TimelineSectionProps) {
                 itemRefs.current[idx] = el;
               }}
               data-item-id={item.id}
-              className={`${styles.card} ${isVisible ? styles.visible : ''} ${
-                item.effect === 'flicker' ? styles.flicker : ''
+              className={`${styles.card} ${isVisible ? styles.visible : ""} ${
+                item.effect === "flicker" ? styles.flicker : ""
               }`}
             >
               <p className={styles.index}>{item.index}</p>
@@ -74,7 +74,7 @@ export function TimelineSection({ section, rail }: TimelineSectionProps) {
                           key={chip.id}
                           type="button"
                           className={`${styles.chip} ${
-                            isActive ? styles.chipActive : ''
+                            isActive ? styles.chipActive : ""
                           }`}
                           onClick={() =>
                             setActiveChipId((prev) =>
