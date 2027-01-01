@@ -1,7 +1,7 @@
 import type { PollOption, TimelineSectionData } from '../types/timeline';
 
 export const HERO_CONTENT = {
-  status: 'STATUS: LOADING 2027...',
+  status: 'STATUS: LOADING 2027',
   title: 'Я навчився збирати інтерфейси. Тепер вчуся проходити крізь невизначеність.',
   subtitle:
     'Коротка історія про навчання, відключення світла й пошук першого оферу в ІТ у 2027 році.',

@@ -1,4 +1,4 @@
-import styles from './Hero.module.scss';
+import styles from "./Hero.module.scss";
 
 interface HeroProps {
   status: string;
@@ -10,7 +10,14 @@ interface HeroProps {
 export function Hero({ status, title, subtitle, hint }: HeroProps) {
   return (
     <section className={styles.hero} data-scene="paper">
-      <p className={styles.status}>{status}</p>
+      <p className={styles.status}>
+        {status}
+        <span className={styles.dots} aria-hidden="true">
+          <span>.</span>
+          <span>.</span>
+          <span>.</span>
+        </span>
+      </p>
       <h1 className={styles.title}>{title}</h1>
       <p className={styles.subtitle}>{subtitle}</p>
       <p className={styles.hint}>

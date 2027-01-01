@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { TimelineSectionData } from "../../types/timeline";
+import { motion } from "framer-motion";
 import styles from "./TimelineSection.module.scss";
 
 interface TimelineSectionProps {
@@ -11,6 +12,7 @@ export function TimelineSection({ section, rail }: TimelineSectionProps) {
   const [visibleIds, setVisibleIds] = useState<string[]>([]);
   const [activeChipId, setActiveChipId] = useState<string | null>(null);
   const itemRefs = useRef<Array<HTMLElement | null>>([]);
+  const slideX = rail === "left" ? 18 : -18;
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -40,8 +42,24 @@ export function TimelineSection({ section, rail }: TimelineSectionProps) {
       data-rail={rail}
     >
       <header className={styles.header}>
-        <p className={styles.eyebrow}>{section.eyebrow}</p>
-        <h2 className={styles.heading}>{section.heading}</h2>
+        <motion.p
+          className={styles.eyebrow}
+          initial={{ opacity: 0, x: slideX }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        >
+          {section.eyebrow}
+        </motion.p>
+        <motion.h2
+          className={styles.heading}
+          initial={{ opacity: 0, x: slideX }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.1, ease: "easeOut" }}
+        >
+          {section.heading}
+        </motion.h2>
       </header>
 
       <div className={styles.list}>
