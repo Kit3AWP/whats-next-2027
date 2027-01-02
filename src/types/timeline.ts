@@ -28,5 +28,4 @@ export interface PollOption {
   id: string;
   label: string;
   response: string;
-  basePercent: number;
 }
