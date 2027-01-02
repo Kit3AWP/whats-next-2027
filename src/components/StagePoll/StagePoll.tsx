@@ -90,6 +90,8 @@ export function StagePoll({
   const handleSelect = async (id: string) => {
     if (selectedId) return;
 
+    trackEvent("poll_vote", { stage: id });
+
     setSelectedId(id);
 
     try {
@@ -130,13 +132,15 @@ export function StagePoll({
     try {
       if (navigator.share) {
         await navigator.share(shareData);
+        trackEvent("share_click", { method: "native" });
       } else if (navigator.clipboard) {
         await navigator.clipboard.writeText(window.location.href);
+        trackEvent("share_click", { method: "clipboard" });
         setShareNote("Посилання скопійовано");
         window.setTimeout(() => setShareNote(null), 2500);
       }
     } catch {
-      // користувач міг просто закрити меню Share
+      // The user could simply close the share menu
     }
   };
 

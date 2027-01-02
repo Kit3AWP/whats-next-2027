@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import type { TimelineSectionData } from "../../types/timeline";
 import { motion } from "framer-motion";
+import { trackEvent } from "../../lib/analytics";
+import type { TimelineSectionData } from "../../types/timeline";
 import styles from "./TimelineSection.module.scss";
 
 interface TimelineSectionProps {
@@ -94,11 +95,14 @@ export function TimelineSection({ section, rail }: TimelineSectionProps) {
                           className={`${styles.chip} ${
                             isActive ? styles.chipActive : ""
                           }`}
-                          onClick={() =>
+                          onClick={() => {
+                            if (!isActive) {
+                              trackEvent("chip_click", { chip: chip.id });
+                            }
                             setActiveChipId((prev) =>
                               prev === chip.id ? null : chip.id,
-                            )
-                          }
+                            );
+                          }}
                           aria-expanded={isActive}
                         >
                           {chip.label}
